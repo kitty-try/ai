@@ -1,0 +1,10 @@
+const d=window.PORTFOLIO;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#experience').innerHTML=d.experience.map((e,i)=>`<article class="job"><div class="job-date">${esc(e.date)}</div><div><h3>${esc(e.role)}</h3><div class="company">${esc(e.company)}</div></div><ul>${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+$('#project-title').textContent=d.project.title;$('#project-meta').textContent=`${d.project.type} · ${d.project.date}`;$('#project-supervisor').textContent=d.project.supervisor;$('#award-copy').textContent=d.award;
+$('#skill-grid').innerHTML=Object.entries(d.skills).map(([name,items])=>`<article class="skill-card"><h3>${esc(name)}</h3><div class="chips">${items.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></article>`).join('');
+$('#education').innerHTML=d.education.map(e=>`<article class="education"><div><h4>${esc(e.degree)}</h4><p>${esc(e.school)} · ${esc(e.location)}${e.detail?' · '+esc(e.detail):''}</p></div><div class="date">${esc(e.date)}</div></article>`).join('');
+$('#editorial').innerHTML=d.editorial.map(x=>`<li>${esc(x)}</li>`).join('');$('#reviewer').innerHTML=d.reviewer.map(x=>`<li>${esc(x)}</li>`).join('');
+$('#email-link').href='mailto:'+d.email;$('#email-link').textContent=d.email+' ↗';$('#phone-link').href='tel:'+d.phone.replace(/[^+\d]/g,'');$('#phone-link').textContent=d.phone+' ↗';$('#linkedin-link').href=d.links.linkedin;$('#scholar-link').href=d.links.scholar;$('#orcid-link').href=d.links.orcid;$('#contact-location').textContent=d.location;$('#year').textContent=new Date().getFullYear();
+const menu=$('.menu');menu.addEventListener('click',()=>{const nav=$('.topbar nav');nav.classList.toggle('open');menu.setAttribute('aria-expanded',nav.classList.contains('open'));});document.querySelectorAll('.topbar nav a').forEach(a=>a.addEventListener('click',()=>$('.topbar nav').classList.remove('open')));
